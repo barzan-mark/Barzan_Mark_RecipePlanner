@@ -19,8 +19,7 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
             _context = context;
         }
 
-        [BindProperty]
-        public Cuisine Cuisine { get; set; } = default!;
+        [BindProperty] public Cuisine Cuisine { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -51,6 +50,14 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
             var cuisine = await _context.Cuisine.FindAsync(id);
             if (cuisine != null)
             {
+                if (await _context.Recipe.AnyAsync(r => r.CuisineID == cuisine.ID))
+                {
+                    Cuisine = cuisine;
+                    ModelState.AddModelError(string.Empty,
+                        "This cuisine is used by a recipe already and cannot be removed!");
+                    return Page();
+                }
+
                 Cuisine = cuisine;
                 _context.Cuisine.Remove(Cuisine);
                 await _context.SaveChangesAsync();

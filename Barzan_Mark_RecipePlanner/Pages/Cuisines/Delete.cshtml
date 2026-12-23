@@ -20,6 +20,8 @@
         </dd>
     </dl>
     
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    
     <form method="post">
         <input type="hidden" asp-for="Cuisine.ID" />
         <input type="submit" value="Delete" class="btn btn-danger" /> |

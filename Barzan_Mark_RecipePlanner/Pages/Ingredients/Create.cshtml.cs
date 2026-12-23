@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Barzan_Mark_RecipePlanner.Data;
 using Barzan_Mark_RecipePlanner.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Barzan_Mark_RecipePlanner.Pages.Ingredients
 {
@@ -24,12 +25,17 @@ namespace Barzan_Mark_RecipePlanner.Pages.Ingredients
             return Page();
         }
 
-        [BindProperty]
-        public Ingredient Ingredient { get; set; } = default!;
+        [BindProperty] public Ingredient Ingredient { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            if (ModelState.IsValid && await _context.Ingredient.AnyAsync(i =>
+                    i.Name.ToLower() == Ingredient.Name.ToLower()))
+            {
+                ModelState.AddModelError(string.Empty, "This ingredient already exists!");
+            }
+
             if (!ModelState.IsValid)
             {
                 return Page();

@@ -19,8 +19,7 @@ namespace Barzan_Mark_RecipePlanner.Pages.Ingredients
             _context = context;
         }
 
-        [BindProperty]
-        public Ingredient Ingredient { get; set; } = default!;
+        [BindProperty] public Ingredient Ingredient { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -51,6 +50,14 @@ namespace Barzan_Mark_RecipePlanner.Pages.Ingredients
             var ingredient = await _context.Ingredient.FindAsync(id);
             if (ingredient != null)
             {
+                if (await _context.RecipeIngredient.AnyAsync(ri => ri.IngredientID == ingredient.ID))
+                {
+                    Ingredient = ingredient;
+                    ModelState.AddModelError(string.Empty,
+                        "This ingredient is used in a recipe already and cannot be removed! ");
+                    return Page();
+                }
+
                 Ingredient = ingredient;
                 _context.Ingredient.Remove(Ingredient);
                 await _context.SaveChangesAsync();

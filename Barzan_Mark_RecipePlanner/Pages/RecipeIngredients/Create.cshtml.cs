@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Barzan_Mark_RecipePlanner.Data;
 using Barzan_Mark_RecipePlanner.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
 {
@@ -21,19 +22,25 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
 
         public IActionResult OnGet()
         {
-        ViewData["IngredientID"] = new SelectList(_context.Ingredient, "ID", "Name");
-        ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Title");
+            LoadDropdowns();
             return Page();
         }
 
-        [BindProperty]
-        public RecipeIngredient RecipeIngredient { get; set; } = default!;
+        [BindProperty] public RecipeIngredient RecipeIngredient { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            if (await _context.RecipeIngredient.AnyAsync(ri =>
+                    ri.RecipeID == RecipeIngredient.RecipeID &&
+                    ri.IngredientID == RecipeIngredient.IngredientID))
+            {
+                ModelState.AddModelError(string.Empty, "This recipe already contains this ingredient once!");
+            }
+
             if (!ModelState.IsValid)
             {
+                LoadDropdowns();
                 return Page();
             }
 
@@ -41,6 +48,12 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");
+        }
+
+        private void LoadDropdowns()
+        {
+            ViewData["IngredientID"] = new SelectList(_context.Ingredient, "ID", "Name");
+            ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Title");
         }
     }
 }

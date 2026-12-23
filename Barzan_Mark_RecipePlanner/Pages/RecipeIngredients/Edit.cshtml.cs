@@ -20,8 +20,7 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
             _context = context;
         }
 
-        [BindProperty]
-        public RecipeIngredient RecipeIngredient { get; set; } = default!;
+        [BindProperty] public RecipeIngredient RecipeIngredient { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -30,14 +29,15 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
                 return NotFound();
             }
 
-            var recipeingredient =  await _context.RecipeIngredient.FirstOrDefaultAsync(m => m.ID == id);
+            var recipeingredient = await _context.RecipeIngredient.FirstOrDefaultAsync(m => m.ID == id);
             if (recipeingredient == null)
             {
                 return NotFound();
             }
+
             RecipeIngredient = recipeingredient;
-           ViewData["IngredientID"] = new SelectList(_context.Ingredient, "ID", "Name");
-           ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Title");
+            LoadDropdown();
+
             return Page();
         }
 
@@ -45,8 +45,18 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            if (await _context.RecipeIngredient.AnyAsync(ri =>
+                    ri.ID != RecipeIngredient.ID &&
+                    ri.RecipeID == RecipeIngredient.RecipeID &&
+                    ri.IngredientID == RecipeIngredient.IngredientID))
+            {
+                ModelState.AddModelError(string.Empty, 
+                    "This recipe already contains this ingredient once!");
+            }
+
             if (!ModelState.IsValid)
             {
+                LoadDropdown();
                 return Page();
             }
 
@@ -74,6 +84,12 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
         private bool RecipeIngredientExists(int id)
         {
             return _context.RecipeIngredient.Any(e => e.ID == id);
+        }
+
+        private void LoadDropdown()
+        {
+            ViewData["IngredientID"] = new SelectList(_context.Ingredient, "ID", "Name");
+            ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Title");
         }
     }
 }

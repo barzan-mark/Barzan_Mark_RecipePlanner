@@ -43,6 +43,13 @@ namespace Barzan_Mark_RecipePlanner.Pages.Ingredients
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            if (ModelState.IsValid && await _context.Ingredient.AnyAsync(i =>
+                    i.ID != Ingredient.ID &&
+                    i.Name.ToLower() == Ingredient.Name.ToLower()))
+            {
+                ModelState.AddModelError(string.Empty, "This ingredient already exists!");
+            }
+            
             if (!ModelState.IsValid)
             {
                 return Page();

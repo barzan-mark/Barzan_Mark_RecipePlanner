@@ -10,6 +10,9 @@ builder.Services.AddDbContext<RecipePlannerContext>(options =>
 
 var app = builder.Build();
 
+// Added this line to force formatting (ex. "3.00" instead of "3,00")
+app.UseRequestLocalization("en-US");
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
