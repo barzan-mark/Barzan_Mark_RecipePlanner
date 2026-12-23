@@ -18,6 +18,7 @@ public class RecipeIngredient
     
     [Range(0.01, 10000)]
     [Column(TypeName = "decimal(8,2)")]
+    [DisplayFormat(DataFormatString = "{0:0.##}")]
     public decimal Quantity { get; set; }
 
     [Required, StringLength(20)] 

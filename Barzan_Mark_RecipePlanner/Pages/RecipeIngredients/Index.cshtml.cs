@@ -24,8 +24,12 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
         public async Task OnGetAsync()
         {
             RecipeIngredient = await _context.RecipeIngredient
-                .Include(r => r.Ingredient)
-                .Include(r => r.Recipe).ToListAsync();
+                .Include(ri => ri.Ingredient)
+                .Include(ri => ri.Recipe)
+                .OrderBy(ri => ri.Recipe!.Title)
+                .ThenBy(ri => ri.RecipeID)
+                .ThenBy(ri => ri.Ingredient!.Name)
+                .ToListAsync();
         }
     }
 }
