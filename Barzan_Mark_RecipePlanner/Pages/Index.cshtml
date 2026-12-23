@@ -1,10 +1,12 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Home";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Recipe Planner</h1>
+    <p>Keep your recipes, cuisines, and ingredients in one place! </p>
+    <a class="btn btn-primary" asp-page="/Recipes/Index">Browse recipes</a>
+    <a class="btn btn-secondary" asp-page="/Ingredients/Index">Browse ingredients</a>
 </div>
