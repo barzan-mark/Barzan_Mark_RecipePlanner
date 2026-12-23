@@ -32,7 +32,7 @@
 @foreach (var item in Model.RecipeIngredient) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Recipe.Instructions)
+                @Html.DisplayFor(modelItem => item.Recipe.Title)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Ingredient.Name)

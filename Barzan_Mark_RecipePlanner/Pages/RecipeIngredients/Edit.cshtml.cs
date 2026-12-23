@@ -37,7 +37,7 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
             }
             RecipeIngredient = recipeingredient;
            ViewData["IngredientID"] = new SelectList(_context.Ingredient, "ID", "Name");
-           ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Instructions");
+           ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Title");
             return Page();
         }
 
