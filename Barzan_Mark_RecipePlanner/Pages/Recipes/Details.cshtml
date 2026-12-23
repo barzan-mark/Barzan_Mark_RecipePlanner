@@ -41,6 +41,20 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Recipe.Cuisine.Name)
         </dd>
+        <h4>Ingredients</h4>
+        @if (Model.Recipe.RecipeIngredients?.Any() == true)
+        {
+            <ul>
+                @foreach (var item in Model.Recipe.RecipeIngredients)
+                {
+                    <li>@item.Quantity.ToString("0.##") @item.Unit @item.Ingredient?.Name</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No ingredients added yet.</p>
+        }
     </dl>
 </div>
 <div>

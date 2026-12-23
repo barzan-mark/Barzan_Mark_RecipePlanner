@@ -36,6 +36,7 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
                 return NotFound();
             }
             Cuisine = cuisine;
+            LoadDropdown();
             return Page();
         }
 
@@ -43,6 +44,12 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            if (ModelState.IsValid && await _context.Cuisine.AnyAsync(c =>
+                    c.Name.ToLower() == Cuisine.Name.ToLower() && 
+                    c.ID != Cuisine.ID))
+            {
+                ModelState.AddModelError(string.Empty, "This cuisine already exists.");
+            }
             if (!ModelState.IsValid)
             {
                 return Page();
@@ -72,6 +79,11 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
         private bool CuisineExists(int id)
         {
             return _context.Cuisine.Any(e => e.ID == id);
+        }
+
+        private void LoadDropdown()
+        {
+            ViewData["CuisineID"] = new SelectList(_context.Cuisine, "ID", "Name");
         }
     }
 }

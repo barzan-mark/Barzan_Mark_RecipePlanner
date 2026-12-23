@@ -14,7 +14,7 @@ public class Recipe
     public string Instructions { get; set; } = string.Empty;
     
     [Range(1, 1440)]
-    [Display(Name = "Preparation time (minutes")]
+    [Display(Name = "Preparation time (minutes)")]
     public int PreparationTime { get; set; }
     
     [Range(1, 100)]

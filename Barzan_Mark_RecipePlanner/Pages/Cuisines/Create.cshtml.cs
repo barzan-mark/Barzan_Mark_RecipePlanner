@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Barzan_Mark_RecipePlanner.Data;
 using Barzan_Mark_RecipePlanner.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
 {
@@ -21,6 +22,7 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
 
         public IActionResult OnGet()
         {
+            LoadDropdown();
             return Page();
         }
 
@@ -30,8 +32,14 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            if (ModelState.IsValid && await _context.Cuisine.AnyAsync(c =>
+                    c.Name.ToLower() == Cuisine.Name.ToLower()))
+            {
+                ModelState.AddModelError(string.Empty, "This cuisine already exists.");
+            }
             if (!ModelState.IsValid)
             {
+                LoadDropdown();
                 return Page();
             }
 
@@ -39,6 +47,11 @@ namespace Barzan_Mark_RecipePlanner.Pages.Cuisines
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");
+        }
+
+        private void LoadDropdown()
+        {
+            ViewData["CuisineID"] = new SelectList(_context.Cuisine, "ID", "Name");
         }
     }
 }

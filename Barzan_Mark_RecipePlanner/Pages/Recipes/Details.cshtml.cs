@@ -28,7 +28,11 @@ namespace Barzan_Mark_RecipePlanner.Pages.Recipes
                 return NotFound();
             }
 
-            var recipe = await _context.Recipe.FirstOrDefaultAsync(m => m.ID == id);
+            var recipe = await _context.Recipe
+                .Include(r => r.Cuisine)
+                .Include(r => r.RecipeIngredients!)
+                    .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
 
             if (recipe is not null)
             {
