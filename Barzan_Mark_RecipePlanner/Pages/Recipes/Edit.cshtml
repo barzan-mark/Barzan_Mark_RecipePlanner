@@ -7,41 +7,41 @@
 
 <h1>Edit recipe details</h1>
 
-<hr />
+<hr/>
 <div class="row">
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Recipe.ID" />
+            <input type="hidden" asp-for="Recipe.ID"/>
             <div class="form-group">
-<span class="text-danger">*</span>
+                <span class="text-danger">*</span>
                 <label asp-for="Recipe.Title" class="control-label"></label>
-                <input asp-for="Recipe.Title" class="form-control" aria-required="true"/>
+                <textarea asp-for="Recipe.Title" class="form-control" rows="8" aria-required="true"></textarea>
                 <span asp-validation-for="Recipe.Title" class="text-danger"></span>
             </div>
             <div class="form-group">
-<span class="text-danger">*</span>
+                <span class="text-danger">*</span>
                 <label asp-for="Recipe.Instructions" class="control-label"></label>
-                <input asp-for="Recipe.Instructions" class="form-control" aria-required="true"/>
+                <textarea asp-for="Recipe.Instructions" class="form-control" rows="8" aria-required="true"></textarea>
                 <span asp-validation-for="Recipe.Instructions" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Recipe.PreparationTime" class="control-label"></label>
-                <input asp-for="Recipe.PreparationTime" class="form-control" />
+                <input asp-for="Recipe.PreparationTime" class="form-control"/>
                 <span asp-validation-for="Recipe.PreparationTime" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Recipe.Servings" class="control-label"></label>
-                <input asp-for="Recipe.Servings" class="form-control" />
+                <input asp-for="Recipe.Servings" class="form-control"/>
                 <span asp-validation-for="Recipe.Servings" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Recipe.CuisineID" class="control-label"></label>
-                <select asp-for="Recipe.CuisineID" class="form-control" asp-items="ViewBag.CuisineID" ></select>
+                <select asp-for="Recipe.CuisineID" class="form-control" asp-items="ViewBag.CuisineID"></select>
                 <span asp-validation-for="Recipe.CuisineID" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <input type="submit" value="Save" class="btn btn-primary"/>
             </div>
         </form>
     </div>
@@ -52,5 +52,5 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
 }

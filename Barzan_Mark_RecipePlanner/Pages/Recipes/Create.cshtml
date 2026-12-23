@@ -15,13 +15,13 @@
             <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Recipe.Title" class="control-label"></label>
-                <input asp-for="Recipe.Title" class="form-control" aria-required="true"/>
+                <textarea asp-for="Recipe.Instructions" class="form-control" rows="8"></textarea>
                 <span asp-validation-for="Recipe.Title" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <span class="text-danger">*</span>
                 <label asp-for="Recipe.Instructions" class="control-label"></label>
-                <input asp-for="Recipe.Instructions" class="form-control" aria-required="true"/>
+                <textarea asp-for="Recipe.Instructions" class="form-control" rows="8"></textarea>
                 <span asp-validation-for="Recipe.Instructions" class="text-danger"></span>
             </div>
             <div class="form-group">

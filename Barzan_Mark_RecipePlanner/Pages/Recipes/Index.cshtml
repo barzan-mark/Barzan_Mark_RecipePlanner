@@ -7,40 +7,36 @@
 
 <h1>Recipes</h1>
 
-<p>List of recipes. You can always add new recipes and extend your cooking repertoire!</p>
+<p>List of recipes. You can always add new recipes and extend your cooking repertoire! You can find the instructions on
+    the Details pages of each of the recipes, or on the Recipe Ingredients tab.</p>
 
 <p>
     <a asp-page="Create">Create New</a>
 </p>
 <table class="table">
     <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Recipe[0].Title)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Recipe[0].Instructions)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Recipe[0].PreparationTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Recipe[0].Servings)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Recipe[0].Cuisine)
-            </th>
-            <th></th>
-        </tr>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Recipe[0].Title)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Recipe[0].PreparationTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Recipe[0].Servings)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Recipe[0].Cuisine)
+        </th>
+        <th></th>
+    </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Recipe) {
+    @foreach (var item in Model.Recipe)
+    {
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Instructions)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.PreparationTime)
@@ -57,6 +53,6 @@
                 <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
             </td>
         </tr>
-}
+    }
     </tbody>
 </table>
