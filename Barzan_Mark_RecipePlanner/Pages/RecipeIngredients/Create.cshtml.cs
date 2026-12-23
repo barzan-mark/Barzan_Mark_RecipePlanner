@@ -20,9 +20,9 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
             _context = context;
         }
 
-        public IActionResult OnGet()
+        public IActionResult OnGet(int? recipeId)
         {
-            LoadDropdowns();
+            LoadDropdowns(recipeId);
             return Page();
         }
 
@@ -50,10 +50,10 @@ namespace Barzan_Mark_RecipePlanner.Pages.RecipeIngredients
             return RedirectToPage("./Index");
         }
 
-        private void LoadDropdowns()
+        private void LoadDropdowns(int? selectedRecipeId = null)
         {
             ViewData["IngredientID"] = new SelectList(_context.Ingredient, "ID", "Name");
-            ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Title");
+            ViewData["RecipeID"] = new SelectList(_context.Recipe, "ID", "Title", selectedRecipeId);
         }
     }
 }
