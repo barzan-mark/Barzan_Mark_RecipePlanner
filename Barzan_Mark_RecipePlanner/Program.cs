@@ -1,7 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Barzan_Mark_RecipePlanner.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddDbContext<RecipePlannerContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("RecipePlannerContext") ?? throw new InvalidOperationException("Connection string 'RecipePlannerContext' not found.")));
 
 var app = builder.Build();
 
